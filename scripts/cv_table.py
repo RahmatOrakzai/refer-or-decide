@@ -1,11 +1,11 @@
+"""Discrimination table from cv.py outputs. Usage: python cv_table.py <derived> <out_dir>"""
 import sys, numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
-sys.path.insert(0, '.')
 from common import load_dev
-S = sys.argv[1]; d = load_dev(S + "/derived"); y = d.label.values; g = d.participant_id.values
+der, OUT = sys.argv[1:3]; d = load_dev(der); y = d.label.values; g = d.participant_id.values
 P = {}
 for job in ["ctrl", "text", "asr"]:
-    z = np.load(f"{S}/rev/out/cv_{job}.npz", allow_pickle=True)
+    z = np.load(f"{OUT}/cv_{job}.npz", allow_pickle=True)
     assert (z["media_id"] == d.media_id.values).all()
     for l, p in zip(z["labels"], z["P"]): P[str(l)] = p
 pid = np.unique(g); ix = {q: np.where(g == q)[0] for q in pid}; rng = np.random.default_rng(0)
@@ -23,7 +23,7 @@ for l, M in P.items():
                  "edu>12": roc_auc_score(y[edu > 12], p[edu > 12]), "age<70": roc_auc_score(y[age < 70], p[age < 70]),
                  "age>=70": roc_auc_score(y[age >= 70], p[age >= 70]), "first": roc_auc_score(y[first], p[first]),
                  "pweighted": roc_auc_score(y, p, sample_weight=w), "seed0": per[0]})
-R = pd.DataFrame(rows); R.to_csv(f"{S}/rev/out/cv_table.csv", index=False)
+R = pd.DataFrame(rows); R.to_csv(f"{OUT}/cv_table.csv", index=False)
 pd.set_option("display.width", 250); print(R.round(3).to_string(index=False))
 def paired(a, b):
     pa, pb = P[a].mean(0), P[b].mean(0); rng2 = np.random.default_rng(1)
@@ -42,4 +42,4 @@ rng3 = np.random.default_rng(0); pT = P["T-adj"].mean(0); v = []
 for _ in range(200):
     one = d.groupby("participant_id").sample(1, random_state=int(rng3.integers(1e9))).index.values; v.append(roc_auc_score(y[one], pT[one]))
 print("T-adj one random visit", round(np.mean(v), 3), np.percentile(v, [2.5, 97.5]).round(3))
-pd.DataFrame({"media_id": d.media_id, "T-adj": pT, "F-adj": P["F-adj"].mean(0), "T": P["T pause"].mean(0)}).to_csv(f"{S}/rev/out/oof_new.csv", index=False)
+pd.DataFrame({"media_id": d.media_id, "T-adj": pT, "F-adj": P["F-adj"].mean(0), "T": P["T pause"].mean(0)}).to_csv(f"{OUT}/oof_new.csv", index=False)

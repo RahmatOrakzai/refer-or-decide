@@ -1,9 +1,0 @@
-T-pause within demo
-T-pause none demo
-F within demo
-F none demo
-T-pause within demo+inv
-T-pause controls demo+inv
-F controls demo+inv
-T-asr-oracle within demo
-T-plain within demo
