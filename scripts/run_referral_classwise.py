@@ -1,3 +1,5 @@
+# SUPERSEDED (Dec 2026): resplits here draw on all 246 participants, including the locked test.
+# Use scripts/revision/ (development participants only). Kept for the record.
 """Class-specific Learn-then-Test risk control for the referral layer, with severity reporting.
 
 Extends the project's run_referral.py in two ways:

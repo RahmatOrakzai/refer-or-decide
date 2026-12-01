@@ -1,3 +1,5 @@
+# SUPERSEDED (Dec 2026): resplits here draw on all 246 participants, including the locked test.
+# Use scripts/revision/ (development participants only). Kept for the record.
 """Step 3 of the protocol: participant-level referral layer.
 
 For each of 200 participant-level resplits (50% train / 25% calibration / 25% test, one random visit per

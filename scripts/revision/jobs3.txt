@@ -1,0 +1,3 @@
+T-asr-nodiar within demo
+T-asr-nodiar none demo
+T-asr-oracle none demo

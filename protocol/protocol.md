@@ -174,3 +174,20 @@ conclusion depends on the choice.
 grouping unit, affecting one-visit sampling and the participant bootstrap. Identifiers now include the
 folder (`DC...` / `DM...`). Recording-level labels were always folder-correct, so all-recording AUCs
 are unchanged; one-visit figures and bootstrap intervals are regenerated.
+
+### C6. Revision (2026-12-01, after peer review; post hoc)
+- **Leakage correction.** The referral resplits (`run_referral.py`, `run_referral_classwise.py`) drew on
+  all 246 participants, including the 50 locked-test participants. All resplit-based analyses (pooled and
+  class-wise referral, minimum speech, ASR referral, calibration size) were rerun on the 196 development
+  participants only (49 calibration and 49 test participants per resplit), with assertions that no
+  locked-test participant is present. Code: `scripts/revision/`.
+- **Adjustment.** The controls-only residualisation injected covariate information into the dementia
+  group. It is replaced by a within-class fit (u ~ z + y on training rows; only the z term is removed).
+  Primary covariates are demographics only; adding the six interviewer counts is a sensitivity analysis,
+  because interviewer behaviour may be a mediator.
+- **Added reporting.** A plug-in threshold baseline, the share of resplits certifying a threshold, and the
+  violation rate among resplits that certified.
+- **Locked test.** Not reopened. The manuscript reports the pre-specified model's single locked-test run
+  as it was evaluated, and labels it as such.
+- **Terminology.** This protocol was written before the locked test was opened but was not registered
+  with a third party; the manuscript calls the analyses pre-specified, not pre-registered.

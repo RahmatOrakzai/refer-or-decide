@@ -10,7 +10,7 @@ members only. Get the Pitt, Lu and Delaware corpora from https://dementia.talkba
 of use. This repository holds only recording identifiers, split assignments, scripts and the protocol.
 
 ## Contents
-- `protocol/protocol.md`: the pre-registered evaluation protocol. It includes the change log and
+- `protocol/protocol.md`: the pre-specified evaluation protocol (written before the locked test was opened; not registered with a third party). It includes the change log and
   Addenda A–C; Addendum C is declared post hoc.
 - `splits/pitt_splits.csv`, `splits/protocol_folds.csv`: participant-level split and fold assignments
   per recording (TalkBank media id). `locked_test` marks the 50 held-out participants, and
@@ -46,3 +46,7 @@ of use. This repository holds only recording identifiers, split assignments, scr
 
 Seeds: resplit r uses `numpy.random.default_rng(r)`. The locked-test split uses seed 2026, and
 bootstraps use seed 0.
+
+## Revision (December 2026)
+
+All development-set results in the revised manuscript come from `scripts/revision/` (see its README). The earlier referral scripts are kept for the record but drew resplits from all participants, including the locked test.
