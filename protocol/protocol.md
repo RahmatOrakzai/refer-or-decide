@@ -191,3 +191,29 @@ are unchanged; one-visit figures and bootstrap intervals are regenerated.
   as it was evaluated, and labels it as such.
 - **Terminology.** This protocol was written before the locked test was opened but was not registered
   with a third party; the manuscript calls the analyses pre-specified, not pre-registered.
+
+### C7. Locked test reopened for the final model (2026-12-04; supersedes the C6 "Locked test" item)
+- **Why.** The model in the manuscript is the within-class, demographics-only T-adj of C6. The earlier
+  locked-test run evaluated a different variant (controls-only fit including interviewer counts), so the
+  locked test was opened once more to evaluate the final model.
+- **Procedure, unchanged from the protocol.** Train on 60% of development participants and calibrate on
+  the other 40% (seed 2026; 78 calibration participants, one visit each); evaluate on the 50 locked-test
+  participants, one visit per participant primary and all visits secondary. Bonferroni LTT is primary and
+  fixed-sequence LTT secondary (delta = 0.10, lambda grid 0.95..0.55). Models evaluated: T-adj on manual
+  text with pause tokens, and T-adj on oracle-diarised Whisper text. The non-diarised Whisper model was
+  not evaluated. No locked-test participant enters training, adjustment, tuning or calibration (asserted).
+- **Harness check.** Run with the earlier adjustment, the script reproduces the earlier locked-test
+  results exactly (AUC 0.930; 46% decided at alpha = 0.20 with no errors).
+- **Result.** T-adj: AUC 0.887 [0.784, 0.962] (one visit), 0.861 [0.776, 0.939] (all visits). Bonferroni
+  LTT certified no threshold at any alpha; fixed sequence decided 40% at alpha = 0.15 (error 0.05) and
+  86% at alpha = 0.20 (error 0.163); conformal sets decided 76% at alpha = 0.10 with error 0.158.
+  Oracle-diarised Whisper T-adj: AUC 0.802; Bonferroni decided 56% at alpha = 0.20 (error 0.143).
+  No modelling choice was made after this opening.
+- **Code.** `scripts/run_locked_test_final.py`; results in `paper/results/locked_final/`.
+
+### C8. Additional post hoc analyses (2026-12-04)
+- **Probe.** `scripts/probe.py` now refits each adjustment inside the probe's training folds, removing
+  the in-sample artefact of the earlier probe.
+- **Conformal selection baseline** (Jin and Candes, JMLR 2023): BH on clipped conformal p-values over the
+  same 200 development resplits, controlling the expected share of errors among decisions.
+  `scripts/conformal_selection.py`.
